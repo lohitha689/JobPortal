@@ -1,0 +1,23 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h3>Delete {{ job.title }}?</h3>
+
+<form method="POST" class="delete-confirm">
+
+    {% csrf_token %}
+
+    <button class="btn btn-danger">
+        Confirm Delete
+    </button>
+
+    <a href="{% url 'my_jobs' %}"
+       class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,40 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card p-4">
+
+    <h2>{{ job.title }}</h2>
+
+    <h5>{{ job.company }}</h5>
+
+    <p>Location: {{ job.location }}</p>
+
+    <p>Salary: {{ job.salary }}</p>
+
+    <p>Job Type: {{ job.get_job_type_display }}</p>
+
+    <h5>Description</h5>
+
+    <p>{{ job.description }}</p>
+
+    {% if user.is_authenticated and user.role == 'jobseeker' %}
+
+        <a href="{% url 'apply_job' job.id %}"
+           class="btn btn-success">
+            Apply Now
+        </a>
+
+    {% elif not user.is_authenticated %}
+
+        <a href="{% url 'login' %}"
+           class="btn btn-primary">
+            Login to Apply
+        </a>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
